@@ -37,7 +37,7 @@ button:focus-visible { outline: 2px solid #a8e8e1; outline-offset: 5px; }
   padding: 28px clamp(26px, 7.4vw, 144px);
   text-shadow: var(--edge-shadow);
 }
-.title-stack { margin-top: 3vh; max-width: 660px; }
+.title-stack { margin-top: 3vh; max-width: 680px; }
 .eyebrow {
   margin: 0 0 12px;
   color: #c3d2cf;
@@ -63,7 +63,7 @@ h1 {
 .premise {
   margin: 0;
   color: #dbe5e2;
-  max-width: 560px;
+  max-width: 660px;
   font-size: clamp(16px, 1.55vw, 23px);
   font-weight: 500;
   line-height: 1.4;
@@ -106,7 +106,7 @@ h1 {
 .controls span { white-space: nowrap; }
 .controls b { font-size: 11px; letter-spacing: .04em; color: #f1f6f4; }
 .controls span + span::before { content: "·"; margin-right: 9px; }
-.touch-guide { display: none; }
+.touch-guide, .screen[data-state="caught"] .touch-guide, .screen[data-state="escaped"] .touch-guide { display: none; }
 
 #hud { pointer-events: none; text-shadow: var(--edge-shadow); }
 #clock {
@@ -144,6 +144,14 @@ h1 {
   text-shadow: var(--edge-shadow);
   pointer-events: auto;
   font-size: 13px;
+}
+#look-hint {
+  position: absolute;
+  left: var(--margin);
+  top: calc(var(--margin) + 18px);
+  margin: 0;
+  font-size: 13px;
+  color: #e1eae7;
 }
 .reticle {
   position: absolute;

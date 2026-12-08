@@ -1269,7 +1269,7 @@ async function loadMonster() {
     const tracks = order.filter((b) => SB[bare(b.name)]).map((b) => new THREE.QuaternionKeyframeTrack(`${b.name}.quaternion`, times, vals.get(b)));
     tracks.push(new THREE.VectorKeyframeTrack(`${MON.bones.Hips.name}.position`, times, hipsPos));
     const a = MON.mixer.clipAction(new THREE.AnimationClip(k, clip.duration, tracks)); a.play(); a.enabled = false; MON.actions[k] = a;
-    log(`mocap ${k}: ${file} ${clip.duration.toFixed(2)}s bones ${matched}/${order.length} travel ${(Math.hypot(dx, dz) * unit * MON.pScale).toFixed(2)} hipdrift ${(dev * MON.pScale).toFixed(2)} (pinned)`);
+    log(`mocap ${k}: ${files[k]} ${clip.duration.toFixed(2)}s bones ${matched}/${order.length} travel ${(Math.hypot(dx, dz) * unit * MON.pScale).toFixed(2)} hipdrift ${(dev * MON.pScale).toFixed(2)} (pinned)`);
   }
   MON.skeleton.pose();
   MON.root.traverse((o) => { if (o.isMesh) for (const mt of [].concat(o.material)) wallClipMat(mt); });
@@ -1617,7 +1617,7 @@ const ui = {
   byline: byId('byline'), title: byId('title'), premise: byId('premise'),
   controls: byId('keyboard-guide'), clock: byId('clock'), objective: byId('objective'),
   prompt: byId('prompt'), stamina: byId('stamina'), battery: byId('flashlight'),
-  breath: byId('breath'), mute: byId('mute'), sprint: byId('touch-sprint'),
+  breath: byId('breath'), lookHint: byId('look-hint'), mute: byId('mute'), sprint: byId('touch-sprint'),
 };
 const R = S.RULES;
 const controls = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight'];
@@ -1701,19 +1701,21 @@ function play(sound) {
   }
 
   function enableDragLook() {
-    if (mode === 'playing' && !locked) view.classList.add('drag-look');
+    if (mode !== 'playing' || locked || touch) return;
+    view.classList.add('drag-look');
+    ui.lookHint.hidden = false;
   }
 
   function start() {
     if (mode === 'playing') return;
     if (mode !== 'paused') reset();
     mode = 'playing';
+    requestLook();
     menu.hidden = true;
     hud.hidden = false;
     previous = performance.now();
     sound.start();
     sound.setActive(true);
-    requestLook();
     if (!touch && !canvas.requestPointerLock) enableDragLook();
   }
 
@@ -1724,6 +1726,7 @@ function play(sound) {
     locked = false;
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     view.classList.remove('drag-look');
+    ui.lookHint.hidden = true;
     hud.hidden = true;
     menu.dataset.state = next;
     menu.hidden = false;
@@ -1796,7 +1799,10 @@ function play(sound) {
   document.addEventListener('pointerlockchange', () => {
     const wasLocked = locked;
     locked = document.pointerLockElement === canvas;
-    if (locked) view.classList.remove('drag-look');
+    if (locked) {
+      view.classList.remove('drag-look');
+      ui.lookHint.hidden = true;
+    }
     else if (wasLocked) pause();
   });
   addEventListener('keydown', (event) => {
