@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061419">
+  <meta name="description" content="Find 3 fuses, start the generator, and escape the woods in PINES, a first-person horror game you can play in your browser.">
+  <title>PINES | LazyBoy</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="./fonts-sf/SFNS-ascii.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="view" aria-hidden="true"></div>
+
+  <main id="menu" class="screen" aria-labelledby="title">
+    <div class="title-stack">
+      <p class="eyebrow" id="byline">BUILT BY AI IN 24 HOURS&nbsp; / &nbsp;PLAYABLE BROWSER DEMO</p>
+      <h1 id="title">PINES</h1>
+      <p class="premise" id="premise">Find 3 fuses. Start the generator. Don't get trapped in the corner.</p>
+      <div class="action">
+        <p id="loading" role="status">LOADING FOREST... <span id="progress">0%</span></p>
+        <button id="play" class="primary" type="button" hidden>PLAY NOW</button>
+      </div>
+      <p id="keyboard-guide" class="controls"><span><b>WASD</b> Move</span><span><b>SHIFT</b> Sprint</span><span><b>F</b> Flashlight</span><span><b>E</b> Interact</span><span><b>ESC</b> Pause</span></p>
+      <p class="controls touch-guide">Drag to look · Use the arrows to move</p>
+      <noscript><p class="controls">Turn on JavaScript to play PINES.</p></noscript>
+    </div>
+  </main>
+
+  <div id="hud" hidden>
+    <time id="clock">12:00 AM</time>
+    <div class="objective">
+      <span>OBJECTIVE</span>
+      <strong id="objective">Find 3 Fuses (0/3)</strong>
+    </div>
+    <button type="button" id="mute" aria-pressed="false">[M] Mute</button>
+    <div class="reticle" aria-hidden="true"></div>
+    <div id="prompt" hidden></div>
+    <div class="flashlight" id="flashlight" role="meter" aria-label="Flashlight battery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <div class="battery-line"><span class="battery-icon" aria-hidden="true"><i></i></span><span>x1</span></div>
+      <div class="battery-track" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="stamina" id="stamina" role="meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <div class="stamina-track" aria-hidden="true"><i></i></div>
+      <span class="bolt" aria-hidden="true"></span>
+    </div>
+    <p id="breath" hidden>OUT OF BREATH — HIDING</p>
+    <div id="touch-controls" hidden>
+      <div class="move">
+        <button type="button" class="up" data-move="KeyW" aria-label="Move forward">↑</button>
+        <button type="button" class="left" data-move="KeyA" aria-label="Move left">←</button>
+        <button type="button" class="down" data-move="KeyS" aria-label="Move back">↓</button>
+        <button type="button" class="right" data-move="KeyD" aria-label="Move right">→</button>
+      </div>
+      <div class="touch-actions">
+        <button type="button" id="touch-sprint" aria-pressed="false">Sprint</button>
+        <button type="button" id="touch-flash">Light</button>
+        <button type="button" id="touch-interact">Interact</button>
+      </div>
+      <button type="button" id="touch-pause">Pause</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import('./game.js').then(({ boot }) => boot()).catch((error) => {
+      console.error(error);
+      document.getElementById('loading').textContent = 'THE FOREST COULDN’T LOAD.';
+      document.getElementById('premise').textContent = 'PINES needs a browser with WebGL 2. If you’re already using one, try reloading.';
+      const retry = document.getElementById('play');
+      retry.textContent = 'RELOAD';
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+    });
+  </script>
+</body>
+</html>
