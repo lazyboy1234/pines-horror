@@ -1630,8 +1630,10 @@ function nearCorner(x, z) {
   const ax = Math.abs(x), az = Math.abs(z);
   const cabin = ax < W / 2 && az < D / 2 && ax > W / 2 - near - T && az > D / 2 - near - T;
   const shed = S.SHED;
-  return cabin || (x > shed.x0 && x < shed.x0 + near && z > shed.z0 && z < shed.z1 &&
-    Math.min(z - shed.z0, shed.z1 - z) < near);
+  // The crates fill the shed's wall corners. Use the reachable pockets in front of them.
+  const shedPocket = 1.75;
+  return cabin || (x > shed.x0 && x < shed.x0 + shedPocket && z > shed.z0 && z < shed.z1 &&
+    Math.min(z - shed.z0, shed.z1 - z) < shedPocket);
 }
 
 function clearGround(x, z, dx, dz) {
